@@ -1,0 +1,3 @@
+# Google AdSense ads.txt for consultways.com and ticker.consultways.com
+# Publisher ID: pub-8661538987218500
+google.com, pub-8661538987218500, DIRECT, f08c47fec0942fa0

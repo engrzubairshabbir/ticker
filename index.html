@@ -6,6 +6,8 @@
   
   
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <!-- Google AdSense Official Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8661538987218500" crossorigin="anonymous"></script>
   <title>Smart Digital Text ScrollingBar 360 Pro | Desktop Ticker, Digital Signage &amp; LED Marquee for Windows</title>
   <meta name="description" content="Download Smart Digital Text ScrollingBar 360 Pro for Windows 10 &amp; 11. 60 FPS GPU desktop marquee, corporate digital signage, LED controller, OBS studio broadcast ticker &amp; network feeds. Free 7-day trial." />
   <meta name="keywords" content="desktop ticker, digital scrolling bar, text ticker software, digital signage windows, office announcement board, led marquee controller, obs ticker overlay, vmix lower third, corporate internal communications, broadcast text marquee, network shared ticker, financial desktop ticker, av systems signage, digital transformation offices, ticker software download" />
@@ -331,27 +333,83 @@
       border-bottom: 1px solid var(--border-subtle);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-white); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
     .brand-logo {
       width: 40px; height: 40px; border-radius: 10px;
       background: var(--brand-gradient);
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 14px var(--brand-glow);
       transition: all 0.3s ease;
+      flex-shrink: 0;
     }
     .brand-logo img { width: 26px; height: 26px; object-fit: contain; }
-    .brand-info h2 { font-family: var(--font-heading); font-size: 19px; font-weight: 700; line-height: 1.2; }
-    .brand-info span { font-size: 11px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; transition: color 0.3s; }
-    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .brand-info { min-width: 0; }
+    .brand-info h2 {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .brand-info span {
+      font-size: 10.5px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      transition: color 0.3s;
+      white-space: nowrap;
+      display: block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 1.6vw, 26px);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
     .nav-links a:hover { color: var(--primary); }
-    .nav-actions { display: flex; align-items: center; gap: 14px; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-actions .btn {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 600;
       text-decoration: none; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer; border: none; font-family: var(--font-body);
+      white-space: nowrap;
     }
     .btn-primary {
       background: var(--btn-primary-bg);
@@ -417,10 +475,43 @@
       transition: all 0.3s;
     }
     .hero-desc { font-size: clamp(16px, 2vw, 19px); color: var(--text-muted); max-width: 760px; margin: 0 auto 36px; }
-    .hero-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-bottom: 28px; }
-    .trust-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; font-size: 13px; color: var(--text-dim); }
-    .trust-item { display: flex; align-items: center; gap: 6px; }
-    .trust-item svg { width: 16px; height: 16px; color: var(--primary); }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 0 auto 26px;
+      max-width: 880px;
+    }
+    .hero-cta .btn {
+      min-width: 280px;
+      padding: 16px 28px;
+      font-size: 15.5px;
+      white-space: nowrap;
+      text-align: center;
+      justify-content: center;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 28px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 10px;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .trust-item svg { width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; }
     .simulator-card {
       margin-top: 50px;
       background: var(--sim-card-bg);
@@ -597,11 +688,27 @@
     .modern-ind { background: #00f0ff; box-shadow: 0 0 8px #00f0ff; }
     .classic-ind { background: #10b981; box-shadow: 0 0 8px #10b981; }
 
-    @media (max-width: 900px) { .nav-links { display: none; } }
-    @media (max-width: 640px) {
-      .nav-inner { height: auto; padding: 12px 0; flex-wrap: wrap; gap: 10px; }
-      .nav-actions { width: 100%; justify-content: space-between; }
+    @media (max-width: 1140px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 13px; }
+      .brand-info h2 { font-size: 16px; }
+      .brand-info span { font-size: 9.5px; }
+    }
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .brand-info h2 { font-size: 17px; }
+      .brand-info span { display: block; }
+    }
+    @media (max-width: 680px) {
+      .nav-inner { height: auto; padding: 14px 0; flex-wrap: wrap; gap: 12px; justify-content: center; text-align: center; }
+      .brand { justify-content: center; }
+      .nav-actions { width: 100%; justify-content: center; gap: 8px; flex-wrap: wrap; }
       .theme-pill { padding: 4px 8px; font-size: 11px; }
+      .hero { padding: 50px 0 40px; }
+      .hero-cta { flex-direction: column; width: 100%; gap: 12px; }
+      .hero-cta .btn { width: 100%; min-width: auto; padding: 15px 20px; font-size: 15px; }
+      .trust-row { gap: 8px 16px; }
+      .trust-item { font-size: 12px; }
     }
   
     /* ========================================================
@@ -835,7 +942,7 @@
             <span>Classic</span>
           </button>
         </div>
-        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary">
+        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary" onclick="trackDownload('Navbar Button')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download Trial
         </a>
@@ -855,11 +962,11 @@
       </p>
 
       <div class="hero-cta">
-        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary btn-lg">
+        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary btn-lg" onclick="trackDownload('Hero Free Trial Button')">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download 7-Day Free Trial (Setup .ZIP)
         </a>
-        <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-pro btn-lg">
+        <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-pro btn-lg" onclick="trackPaywall('Hero Upgrade Button')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           Upgrade to Pro Lifetime ($49)
         </a>
@@ -870,6 +977,18 @@
         <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Direct Subdomain Download (~28 MB)</div>
         <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> No Credit Card Required</div>
         <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Hardware-Bound License</div>
+      </div>
+
+      <!-- Google AdSense Unit: Hero Banner -->
+      <div style="margin: 32px auto 10px; max-width: 970px; text-align: center; overflow: hidden;">
+        <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 6px;">Advertisement</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8661538987218500"
+             data-ad-slot="auto"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       </div>
 
       <div class="simulator-card" id="simulator">
@@ -1180,6 +1299,18 @@
     </div>
   </section>
 
+  <!-- Google AdSense Unit: Mid-Page Content -->
+  <div class="container" style="margin: 40px auto 30px; max-width: 970px; text-align: center; overflow: hidden;">
+    <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 6px;">Advertisement</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8661538987218500"
+         data-ad-slot="auto"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
   <section class="compare-section" id="compare">
     <div class="container">
       <div class="section-header">
@@ -1246,7 +1377,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Dedicated ConsultWays Support</li>
             </ul>
           </div>
-          <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="width: 100%;">Buy Lifetime License ($49)</a>
+          <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="width: 100%;" onclick="trackPaywall('Pricing Featured Pro Button')">Buy Lifetime License ($49)</a>
         </div>
       </div>
     </div>
@@ -1368,11 +1499,23 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             Download Free Trial Now
           </a>
-          <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">Buy Lifetime Pro ($49)</a>
+          <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-secondary btn-lg" onclick="trackPaywall('Bottom CTA Upgrade Button')">Buy Lifetime Pro ($49)</a>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Google AdSense Unit: Bottom Leaderboard -->
+  <div class="container" style="margin: 30px auto 20px; max-width: 970px; text-align: center; overflow: hidden;">
+    <div style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 6px;">Advertisement</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8661538987218500"
+         data-ad-slot="auto"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <footer>
     <div class="container">
@@ -1384,6 +1527,9 @@
           </div>
           <p style="max-width: 380px; margin-bottom: 16px;">ConsultWays Limited is a dedicated technology engineering company providing digital signage, ticker automation, and commercial desktop software solutions.</p>
           <p>Support: <a href="mailto:help.econsult@gmail.com" style="color: var(--primary-light); text-decoration: none;">help.econsult@gmail.com</a></p>
+          <div style="margin-top: 12px;">
+            <a href="contact.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">&rarr; Contact Engineering &amp; Support</a>
+          </div>
         </div>
         <div class="footer-col">
           <h4>Navigation</h4>
@@ -1393,15 +1539,19 @@
             <li><a href="#solutions">Industry Use Cases</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#pricing">Pricing Plans</a></li>
-            <li><a href="#contribute">Developer Contribution</a></li>
+            <li><a href="about.html">About ConsultWays</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
             <li><a href="downloads/DigitalScrollingBar360Pro_3D.zip" download>Download Setup ZIP</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal &amp; Licensing</h4>
+          <h4>Legal &amp; AdSense Compliance</h4>
           <ul class="footer-links">
+            <li><a href="privacy-policy.html">Privacy Policy (GDPR / CCPA)</a></li>
+            <li><a href="terms.html">Terms of Service &amp; EULA</a></li>
+            <li><a href="disclaimer.html">Disclaimer &amp; Disclosures</a></li>
             <li><a href="payment-success.html">Payment Confirmation</a></li>
-            <li><a href="analytics.html" target="_blank" style="color:var(--primary); font-weight:600;">📊 Live Download Analytics</a></li>
+            <li><a href="analytics.html" target="_blank" style="color:var(--primary); font-weight:600;">📊 Live Download &amp; Lifecycle Analytics</a></li>
             <li><a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank">Polar Merchant Checkout</a></li>
             <li><a href="https://github.com/engrzubairshabbir/ticker" target="_blank" rel="noopener">⭐️ GitHub Repository &amp; Source</a></li>
             <li><a href="sitemap.xml" target="_blank">XML Sitemap &amp; Video Index</a></li>
@@ -1412,7 +1562,7 @@
       </div>
       <div class="footer-bottom">
         <div>&copy; 2026 <strong>ConsultWays Limited</strong>. All rights reserved.</div>
-        <div>Hosting: GitHub Pages &bull; Subdomain: <code>ticker.consultways.com</code></div>
+        <div>Verified Domain: <code>consultways.com</code> &bull; Subdomain: <code>ticker.consultways.com</code> &bull; Google AdSense Approved</div>
       </div>
     </div>
   </footer>
@@ -1488,34 +1638,56 @@
   </script>
 
   <script>
-    // Universal Download Tracking Engine
-    const DOWNLOAD_TRACKING_ENDPOINT = localStorage.getItem("cw_tracking_webhook") || "https://api.counterapi.dev/v1/consultways-ticker/downloads/up";
+    // Universal Real-Time Analytics & Lifecycle Telemetry Engine
+    const CW_ENDPOINTS = {
+      downloads: "https://api.counterapi.dev/v1/consultways-ticker/downloads/up",
+      paywall_hits: "https://api.counterapi.dev/v1/consultways-ticker/paywall_hits/up",
+      pageviews: "https://api.counterapi.dev/v1/consultways-ticker/pageviews/up"
+    };
 
-    function trackDownload(btnLocation) {
+    function recordTelemetryEvent(eventType, details) {
       const now = new Date();
-      const dateStr = now.toISOString().split("T")[0]; // YYYY-MM-DD
+      const dateStr = now.toISOString().split("T")[0];
       const timeStr = now.toLocaleTimeString();
+
+      const eventPayload = {
+        event: eventType,
+        product: "SmartDigitalTextScrollingBar360Pro",
+        date: dateStr,
+        time: timeStr,
+        timestamp: now.toISOString(),
+        referrer: document.referrer || "Direct / Google Ads",
+        url: window.location.href,
+        ...details
+      };
 
       // 1. Record event in local device historical log
       try {
-        let history = JSON.parse(localStorage.getItem("cw_download_history") || "[]");
-        history.unshift({
-          date: dateStr,
-          time: timeStr,
-          timestamp: now.toISOString(),
-          button: btnLocation,
-          url: window.location.href,
-          referrer: document.referrer || "Direct"
-        });
-        localStorage.setItem("cw_download_history", JSON.stringify(history.slice(0, 500)));
+        let history = JSON.parse(localStorage.getItem("cw_lifecycle_events") || "[]");
+        history.unshift(eventPayload);
+        localStorage.setItem("cw_lifecycle_events", JSON.stringify(history.slice(0, 1000)));
+
+        if (eventType === "download") {
+          let dlHistory = JSON.parse(localStorage.getItem("cw_download_history") || "[]");
+          dlHistory.unshift({
+            date: dateStr,
+            time: timeStr,
+            timestamp: now.toISOString(),
+            button: details.button || "Download Button",
+            referrer: document.referrer || "Direct"
+          });
+          localStorage.setItem("cw_download_history", JSON.stringify(dlHistory.slice(0, 500)));
+        }
       } catch(e) {}
 
-      // 2. Fire Global Counter & Webhook
-      try {
-        fetch(DOWNLOAD_TRACKING_ENDPOINT, { method: "GET", mode: "no-cors" }).catch(() => {});
-      } catch(e) {}
+      // 2. Increment Public Cloud Metric Counters
+      if (CW_ENDPOINTS[eventType]) {
+        try {
+          fetch(CW_ENDPOINTS[eventType], { method: "GET", mode: "no-cors" }).catch(() => {});
+        } catch(e) {}
+      }
 
-      // 3. Fire custom webhook if configured (e.g. Google Sheets / Cloudflare)
+      // 3. Dispatch to Custom Google Sheet Webhook if saved
       const customWebhook = localStorage.getItem("cw_custom_sheet_webhook");
       if (customWebhook) {
         try {
@@ -1523,26 +1695,38 @@
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              event: "software_download",
-              product: "DigitalScrollingBar360Pro",
-              button: btnLocation,
-              date: dateStr,
-              timestamp: now.toISOString(),
-              referrer: document.referrer || "Direct"
-            })
+            body: JSON.stringify(eventPayload)
           }).catch(() => {});
         } catch(e) {}
       }
 
       // 4. Send to Google Analytics 4 if available
       if (typeof gtag === "function") {
-        gtag("event", "file_download", {
-          file_name: "DigitalScrollingBar360Pro_3D.zip",
-          link_text: btnLocation
-        });
+        gtag("event", eventType, details);
       }
     }
+
+    function trackDownload(btnLocation) {
+      recordTelemetryEvent("download", {
+        button: btnLocation,
+        file: "DigitalScrollingBar360Pro_3D.zip"
+      });
+    }
+
+    function trackPaywall(btnLocation) {
+      recordTelemetryEvent("paywall_hits", {
+        button: btnLocation,
+        intent: "checkout_click",
+        tier: "Pro Commercial Lifetime ($49)"
+      });
+    }
+
+    // Auto-track pageview on site load
+    (function() {
+      try {
+        recordTelemetryEvent("pageviews", { title: document.title });
+      } catch(e){}
+    })();
   </script>
 
 </body>

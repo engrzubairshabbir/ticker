@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payment Successful - Pro License Activated | ConsultWays Limited</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <!-- Google AdSense Official Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8661538987218500" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -133,6 +135,42 @@
   </div>
 
   <script>
+    // Record real-time activation telemetry
+    (function recordActivation() {
+      const now = new Date();
+      const dateStr = now.toISOString().split("T")[0];
+      const payload = {
+        event: "activated",
+        product: "SmartDigitalTextScrollingBar360Pro",
+        date: dateStr,
+        timestamp: now.toISOString(),
+        tier: "Pro Commercial Lifetime ($49)",
+        source: "Polar Checkout Redirect"
+      };
+
+      try {
+        let history = JSON.parse(localStorage.getItem("cw_lifecycle_events") || "[]");
+        history.unshift(payload);
+        localStorage.setItem("cw_lifecycle_events", JSON.stringify(history.slice(0, 1000)));
+      } catch(e){}
+
+      try {
+        fetch("https://api.counterapi.dev/v1/consultways-ticker/activations/up", { method: "GET", mode: "no-cors" }).catch(() => {});
+      } catch(e){}
+
+      const customWebhook = localStorage.getItem("cw_custom_sheet_webhook");
+      if (customWebhook) {
+        try {
+          fetch(customWebhook, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        } catch(e){}
+      }
+    })();
+
     function triggerAppActivation(e) {
       if (e) e.preventDefault();
       window.location.href = "consultways://activate?status=success";
