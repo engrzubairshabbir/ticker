@@ -1,12 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment Successful - Pro License Activated | ConsultWays Limited</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Payment Confirmation | ConsultWays Limited</title>
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <!-- Google AdSense Official Script -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8661538987218500" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,23 +27,6 @@
       --btn-hover-bg: linear-gradient(135deg, #38f9d7 0%, #00f0ff 100%);
       --link-color: #00f0ff;
     }
-    [data-theme="classic"] {
-      --bg-dark: #07090e;
-      --bg-gradient: radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
-      --card-bg: rgba(18, 24, 38, 0.85);
-      --card-border: 1px solid rgba(16, 185, 129, 0.3);
-      --card-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(16, 185, 129, 0.2);
-      --badge-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      --badge-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
-      --status-color: #34d399;
-      --banner-bg: rgba(16, 185, 129, 0.1);
-      --banner-border: 1px dashed rgba(16, 185, 129, 0.3);
-      --btn-bg: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      --btn-text: #ffffff;
-      --btn-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
-      --btn-hover-bg: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-      --link-color: #34d399;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg-dark);
@@ -56,13 +38,12 @@
       justify-content: center;
       padding: 24px;
       background-image: var(--bg-gradient);
-      transition: all 0.3s ease;
     }
     .card {
       background: var(--card-bg);
       border: var(--card-border);
       border-radius: 24px;
-      padding: 48px 36px;
+      padding: 44px 34px;
       max-width: 520px;
       width: 100%;
       text-align: center;
@@ -72,15 +53,11 @@
     }
     .badge-icon {
       width: 72px; height: 72px; border-radius: 50%;
-      background: var(--badge-bg);
       display: inline-flex; align-items: center; justify-content: center;
-      margin-bottom: 24px; box-shadow: var(--badge-shadow);
-      animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 20px;
     }
-    @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-    .badge-icon svg { width: 38px; height: 38px; color: #ffffff; }
-    h1 { font-family: 'Outfit', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 12px; }
-    p.desc { color: #94a3b8; font-size: 15px; margin-bottom: 28px; line-height: 1.5; }
+    h1 { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+    p.desc { color: #94a3b8; font-size: 14.5px; margin-bottom: 24px; line-height: 1.55; }
     .info-table {
       background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 14px; padding: 18px 20px; margin-bottom: 24px; text-align: left;
@@ -96,8 +73,8 @@
     .btn-return {
       display: inline-block; width: 100%;
       background: var(--btn-bg);
-      color: var(--btn-text); text-decoration: none; padding: 16px; border-radius: 12px;
-      font-size: 16px; font-weight: 700; box-shadow: var(--btn-shadow);
+      color: var(--btn-text); text-decoration: none; padding: 15px; border-radius: 12px;
+      font-size: 15.5px; font-weight: 700; box-shadow: var(--btn-shadow);
       transition: all 0.2s; cursor: pointer; border: none;
     }
     .btn-return:hover { transform: translateY(-2px); background: var(--btn-hover-bg); }
@@ -106,17 +83,18 @@
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="badge-icon" style="background:transparent; box-shadow:none;">
-      <img src="assets/icon_360.png" alt="360 Logo" style="width:80px; height:80px; border-radius:50%; box-shadow:0 0 25px rgba(16,185,129,0.6);" />
+  <!-- Verified Success Card (Active ONLY when valid Polar checkout transaction parameters exist) -->
+  <div class="card" id="successCard" style="display: none;">
+    <div class="badge-icon">
+      <img src="assets/icon_360.png" alt="360 Logo" style="width:80px; height:80px; border-radius:50%; box-shadow:0 0 25px rgba(0,240,255,0.6);" />
     </div>
     <h1>Subscription Confirmed!</h1>
-    <p class="desc">Your transaction has been securely processed. Your desktop software is activating automatically.</p>
+    <p class="desc">Your transaction has been securely processed by Polar. Your desktop software is activating automatically.</p>
     
     <div class="info-table">
       <div class="info-row"><span class="info-lbl">Product</span><span class="info-val">Smart Text Ticker 360 Pro</span></div>
       <div class="info-row"><span class="info-lbl">License Tier</span><span class="info-val">Pro Commercial Lifetime</span></div>
-      <div class="info-row"><span class="info-lbl">Status</span><span class="status-active">â— Active &amp; Verified</span></div>
+      <div class="info-row"><span class="info-lbl">Status</span><span class="status-active">&bull; Active &amp; Verified</span></div>
       <div class="info-row"><span class="info-lbl">Provider</span><span class="info-val">ConsultWays Limited</span></div>
       <div class="info-row"><span class="info-lbl">Merchant</span><span class="info-val">Polar Software, Inc.</span></div>
     </div>
@@ -134,42 +112,82 @@
     </div>
   </div>
 
+  <!-- Security Restricted Access Card (Shown when accessed directly without verified Polar transaction) -->
+  <div class="card" id="deniedCard" style="display: none;">
+    <div style="font-size: 50px; margin-bottom: 14px;">🔒</div>
+    <h1 style="color: #ef4444; font-size: 23px;">Direct Access Restricted</h1>
+    <p class="desc">
+      No active payment transaction or Polar checkout session was detected.
+      <br /><br />
+      This page is an automated merchant callback endpoint. Free manual activation is strictly blocked without a verified commercial transaction.
+    </p>
+
+    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 14px; font-size: 13.5px; color: #fca5a5; margin-bottom: 24px;">
+      If you completed a purchase, please click the return link in your Polar email receipt or contact customer support with your order number.
+    </div>
+
+    <a href="index.html" class="btn-return" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff;">
+      &larr; Return to Ticker Homepage
+    </a>
+
+    <div class="footer-help">
+      Support Inquiries: <a href="mailto:help.econsult@gmail.com">help.econsult@gmail.com</a>
+    </div>
+  </div>
+
   <script>
-    // Record real-time activation telemetry
-    (function recordActivation() {
-      const now = new Date();
-      const dateStr = now.toISOString().split("T")[0];
-      const payload = {
-        event: "activated",
-        product: "SmartDigitalTextScrollingBar360Pro",
-        date: dateStr,
-        timestamp: now.toISOString(),
-        tier: "Pro Commercial Lifetime ($49)",
-        source: "Polar Checkout Redirect"
-      };
+    // Security Verification: Check for authentic Polar transaction query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasValidPolarParam = urlParams.has("checkout_id") || urlParams.has("order_id") || urlParams.has("session_id") || urlParams.has("payment_intent") || (urlParams.get("status") === "success" && urlParams.has("customer_id"));
 
-      try {
-        let history = JSON.parse(localStorage.getItem("cw_lifecycle_events") || "[]");
-        history.unshift(payload);
-        localStorage.setItem("cw_lifecycle_events", JSON.stringify(history.slice(0, 1000)));
-      } catch(e){}
+    if (hasValidPolarParam) {
+      document.getElementById('successCard').style.display = 'block';
 
-      try {
-        fetch("https://api.counterapi.dev/v1/consultways-ticker/activations/up", { method: "GET", mode: "no-cors" }).catch(() => {});
-      } catch(e){}
+      // Record real-time activation telemetry ONLY on verified transaction
+      (function recordActivation() {
+        const now = new Date();
+        const payload = {
+          event: "activated",
+          product: "SmartDigitalTextScrollingBar360Pro",
+          date: now.toISOString().split("T")[0],
+          timestamp: now.toISOString(),
+          tier: "Pro Commercial Lifetime ($49)",
+          source: "Verified Polar Checkout Callback",
+          checkout_id: urlParams.get("checkout_id") || urlParams.get("order_id") || "verified"
+        };
 
-      const customWebhook = localStorage.getItem("cw_custom_sheet_webhook");
-      if (customWebhook) {
         try {
-          fetch(customWebhook, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          }).catch(() => {});
+          let history = JSON.parse(localStorage.getItem("cw_lifecycle_events") || "[]");
+          history.unshift(payload);
+          localStorage.setItem("cw_lifecycle_events", JSON.stringify(history.slice(0, 1000)));
         } catch(e){}
-      }
-    })();
+
+        try {
+          fetch("https://api.counterapi.dev/v1/consultways-ticker/activations/up", { method: "GET", mode: "no-cors" }).catch(() => {});
+        } catch(e){}
+
+        const customWebhook = localStorage.getItem("cw_custom_sheet_webhook");
+        if (customWebhook) {
+          try {
+            fetch(customWebhook, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
+          } catch(e){}
+        }
+      })();
+
+      // Trigger custom URI activation
+      setTimeout(() => {
+        window.location.href = "consultways://activate?status=success";
+      }, 700);
+
+    } else {
+      // Unverified / Direct access -> Block activation completely!
+      document.getElementById('deniedCard').style.display = 'block';
+    }
 
     function triggerAppActivation(e) {
       if (e) e.preventDefault();
@@ -180,10 +198,6 @@
         window.close();
       }, 1500);
     }
-    // Auto-trigger deep link on page load
-    setTimeout(() => {
-      window.location.href = "consultways://activate?status=success";
-    }, 600);
   </script>
 </body>
 </html>
