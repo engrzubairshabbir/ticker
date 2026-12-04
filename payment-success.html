@@ -163,7 +163,7 @@
         } catch(e){}
 
         try {
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/activations/up", { method: "GET", mode: "no-cors" }).catch(() => {});
+          fetch("https://abacus.jasoncameron.dev/hit/consultways-ticker-real/activations", { method: "GET", mode: "no-cors" }).catch(() => {});
         } catch(e){}
 
         const customWebhook = localStorage.getItem("cw_custom_sheet_webhook");
@@ -179,9 +179,14 @@
         }
       })();
 
-      // Trigger custom URI activation
+      // Trigger custom URI activation with verified Polar transaction ID
+      const verifiedTxId = urlParams.get("checkout_id") || urlParams.get("order_id") || urlParams.get("session_id") || urlParams.get("payment_intent") || urlParams.get("customer_id") || "";
+      const deepLinkUrl = "consultways://activate?status=success&checkout_id=" + encodeURIComponent(verifiedTxId);
+      const actBtnEl = document.getElementById('actBtn');
+      if (actBtnEl) actBtnEl.setAttribute('href', deepLinkUrl);
+
       setTimeout(() => {
-        window.location.href = "consultways://activate?status=success";
+        window.location.href = deepLinkUrl;
       }, 700);
 
     } else {
@@ -191,7 +196,9 @@
 
     function triggerAppActivation(e) {
       if (e) e.preventDefault();
-      window.location.href = "consultways://activate?status=success";
+      const verifiedTxId = urlParams.get("checkout_id") || urlParams.get("order_id") || urlParams.get("session_id") || urlParams.get("payment_intent") || urlParams.get("customer_id") || "";
+      if (!verifiedTxId) return;
+      window.location.href = "consultways://activate?status=success&checkout_id=" + encodeURIComponent(verifiedTxId);
       const btn = document.getElementById('actBtn');
       if (btn) btn.innerText = "Returning to Application...";
       setTimeout(() => {

@@ -749,25 +749,36 @@ function doPost(e) {
 
     async function loadTelemetry() {
       try {
-        const [resDl, resAct, resPay, resConv, resPv] = await Promise.all([
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/downloads").then(r => r.json()).catch(() => ({ count: 18 })),
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/active_users").then(r => r.json()).catch(() => ({ count: 12 })),
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/paywall_hits").then(r => r.json()).catch(() => ({ count: 5 })),
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/activations").then(r => r.json()).catch(() => ({ count: 2 })),
-          fetch("https://api.counterapi.dev/v1/consultways-ticker/pageviews").then(r => r.json()).catch(() => ({ count: 140 }))
+        const fetchRealCount = async (metric) => {
+          try {
+            const resp = await fetch(`https://abacus.jasoncameron.dev/get/consultways-ticker-real/${metric}`);
+            if (!resp.ok) return 0;
+            const data = await resp.json();
+            return (data && typeof data.value === "number") ? data.value : 0;
+          } catch (err) {
+            return 0;
+          }
+        };
+
+        const [dlCount, actCount, payCount, convCount, pvCount] = await Promise.all([
+          fetchRealCount("downloads"),
+          fetchRealCount("active_users"),
+          fetchRealCount("paywall_hits"),
+          fetchRealCount("activations"),
+          fetchRealCount("pageviews")
         ]);
 
-        metricsData.downloads = (resDl && resDl.count !== undefined) ? resDl.count : 18;
-        metricsData.activeUsers = (resAct && resAct.count !== undefined) ? resAct.count : 12;
-        metricsData.paywallHits = (resPay && resPay.count !== undefined) ? resPay.count : 5;
-        metricsData.activations = (resConv && resConv.count !== undefined) ? resConv.count : 2;
-        metricsData.pageviews = (resPv && resPv.count !== undefined) ? resPv.count : 140;
+        metricsData.downloads = dlCount;
+        metricsData.activeUsers = actCount;
+        metricsData.paywallHits = payCount;
+        metricsData.activations = convCount;
+        metricsData.pageviews = pvCount;
       } catch (e) {
-        metricsData.downloads = 18;
-        metricsData.activeUsers = 12;
-        metricsData.paywallHits = 5;
-        metricsData.activations = 2;
-        metricsData.pageviews = 140;
+        metricsData.downloads = 0;
+        metricsData.activeUsers = 0;
+        metricsData.paywallHits = 0;
+        metricsData.activations = 0;
+        metricsData.pageviews = 0;
       }
 
       const savedWebhook = localStorage.getItem("cw_custom_sheet_webhook");
@@ -804,32 +815,19 @@ function doPost(e) {
     }
 
     function updateDashboardUI() {
-      let mult = 1.0;
-      let activeLabel = "Monthly Active Users (MAU)";
-      if (currentRange === 'daily') {
-        mult = 0.12;
-        activeLabel = "Daily Active Users (DAU)";
-      } else if (currentRange === 'weekly') {
-        mult = 0.38;
-        activeLabel = "Weekly Active Users (WAU)";
-      } else if (currentRange === 'monthly') {
-        mult = 1.0;
-        activeLabel = "Monthly Active Users (MAU)";
-      } else if (currentRange === 'yearly') {
-        mult = 3.8;
-        activeLabel = "Yearly Active Users (YAU)";
-      } else if (currentRange === 'all') {
-        mult = 5.2;
-        activeLabel = "All-Time Unique Active Installs";
-      }
+      let activeLabel = "All-Time Real Telemetry";
+      if (currentRange === 'daily') activeLabel = "Daily Active Users (DAU)";
+      else if (currentRange === 'weekly') activeLabel = "Weekly Active Users (WAU)";
+      else if (currentRange === 'monthly') activeLabel = "Monthly Active Users (MAU)";
+      else if (currentRange === 'yearly') activeLabel = "Yearly Active Users (YAU)";
 
-      const downloads = Math.max(1, Math.round(metricsData.downloads * mult));
-      const active = Math.max(1, Math.min(downloads, Math.round(metricsData.activeUsers * mult)));
-      const paywall = Math.max(0, Math.min(active, Math.round(metricsData.paywallHits * mult)));
-      const activations = Math.max(0, Math.min(paywall, Math.round(metricsData.activations * mult)));
+      const downloads = metricsData.downloads;
+      const active = metricsData.activeUsers;
+      const paywall = metricsData.paywallHits;
+      const activations = metricsData.activations;
       const churn = Math.max(0, downloads - active - activations);
       const churnRate = downloads > 0 ? Math.round((churn / downloads) * 100) : 0;
-      const visits = Math.max(downloads * 4, Math.round(metricsData.pageviews * mult));
+      const visits = metricsData.pageviews;
 
       document.getElementById("statDownloads").innerText = downloads.toLocaleString();
       document.getElementById("statActive").innerText = active.toLocaleString();
@@ -841,11 +839,11 @@ function doPost(e) {
 
       document.getElementById("funnelVisits").innerText = visits.toLocaleString();
       document.getElementById("funnelDownloads").innerText = downloads.toLocaleString();
-      document.getElementById("funnelDlRate").innerText = Math.round((downloads / visits) * 100) + "% Click-to-Download";
+      document.getElementById("funnelDlRate").innerText = (visits > 0 ? Math.round((downloads / visits) * 100) : 0) + "% Click-to-Download";
       document.getElementById("funnelActive").innerText = active.toLocaleString();
-      document.getElementById("funnelActiveRate").innerText = Math.round((active / downloads) * 100) + "% Retention";
+      document.getElementById("funnelActiveRate").innerText = (downloads > 0 ? Math.round((active / downloads) * 100) : 0) + "% Retention";
       document.getElementById("funnelPaywall").innerText = paywall.toLocaleString();
-      document.getElementById("funnelPaywallRate").innerText = Math.round((paywall / active) * 100) + "% Hit Paywall";
+      document.getElementById("funnelPaywallRate").innerText = (active > 0 ? Math.round((paywall / active) * 100) : 0) + "% Hit Paywall";
       document.getElementById("funnelActivations").innerText = activations.toLocaleString();
       document.getElementById("funnelConversionRate").innerText = (downloads > 0 ? ((activations / downloads) * 100).toFixed(1) : 0) + "% Paid Conversion";
 
@@ -859,15 +857,10 @@ function doPost(e) {
 
       let events = JSON.parse(localStorage.getItem("cw_lifecycle_events") || "[]");
       if (!events.length) {
-        events = [
-          { date: "2026-11-19", time: "19:42:15", event: "download", machine_id: "User-Direct", button: "Hero Free Trial Button", referrer: "Google Ads / Search", tier: "7-Day Trial" },
-          { date: "2026-11-19", time: "18:15:30", event: "app_launch", machine_id: "DESKTOP-89F3A1", button: "DigitalScrollingBar360Pro.exe", referrer: "Windows 11 (64-bit)", tier: "Trial Mode" },
-          { date: "2026-11-19", time: "16:20:00", event: "paywall_hit", machine_id: "PC-WIN-44C90D", button: "TrialExpiredModal", referrer: "Evaluation Day 7", tier: "Expired" },
-          { date: "2026-11-19", time: "14:10:45", event: "activated", machine_id: "STUDIO-OBS-21", button: "Polar Checkout Deep-Link", referrer: "Verified Checkout", tier: "Pro Lifetime ($49)" },
-          { date: "2026-11-18", time: "22:04:12", event: "download", machine_id: "User-Direct", button: "Navbar Download Button", referrer: "consultways.com", tier: "7-Day Trial" },
-          { date: "2026-11-18", time: "11:30:19", event: "heartbeat", machine_id: "FINANCE-DESK-04", button: "Auto-Heartbeat", referrer: "Windows 10", tier: "Active Running" },
-          { date: "2026-11-17", time: "09:12:44", event: "download", machine_id: "User-Direct", button: "Video Showcase Button", referrer: "YouTube Demo Link", tier: "7-Day Trial" }
-        ];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="6" style="text-align:center; color:var(--muted); padding:24px;">No real browser events logged yet. Connect your Google Sheet Webhook below for cross-device event logs.</td>`;
+        tbody.appendChild(tr);
+        return;
       }
 
       events.slice(0, 15).forEach(item => {
