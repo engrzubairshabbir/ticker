@@ -350,7 +350,7 @@
       <div class="auth-notice" id="authNoticeMsg"></div>
 
       <!-- Standard Semantic Form so Google Chrome Prompts to Save in Password Vault -->
-      <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+      <form id="adminLoginForm" method="post" action="#dashboard" onsubmit="handleAdminLogin(event)">
         <div class="form-group">
           <label for="adminUser">Administrator Username</label>
           <div class="input-wrapper">
@@ -387,7 +387,7 @@
 
         <div class="form-group" style="margin-bottom: 12px;">
           <label for="resetPinInput" style="font-size: 12px;">Enter 6-Digit Master Reset PIN</label>
-          <input type="password" id="resetPinInput" class="input-field" placeholder="Enter 6-digit PIN" maxlength="10" />
+          <input type="password" id="resetPinInput" class="input-field" autocomplete="one-time-code" placeholder="Enter 6-digit PIN" maxlength="10" />
         </div>
 
         <div style="display: flex; gap: 8px;">
@@ -659,6 +659,26 @@ function doPost(e) {
       if (userHash === AUTH_HASHES.user && passHash === AUTH_HASHES.pass) {
         // Authenticated! Store session
         sessionStorage.setItem("cw_admin_session", "authenticated_" + Date.now());
+
+        // Trigger Chrome/Edge Password Manager "Save Password" prompt for SPA login
+        try {
+          if (window.PasswordCredential) {
+            const cred = new PasswordCredential({
+              id: user,
+              password: pass,
+              name: "ConsultWays Admin"
+            });
+            navigator.credentials.store(cred).catch(() => {});
+          }
+        } catch (credErr) {
+          // Ignore if browser doesn't support Credential Management API
+        }
+
+        // Update URL state so browser SPA heuristic also recognizes successful login navigation
+        if (window.location.hash !== "#dashboard") {
+          history.pushState({ cwAuth: true }, "", "#dashboard");
+        }
+
         unlockDashboard();
       } else {
         errBox.innerText = "Invalid Administrator credentials. Please verify your username and password.";
