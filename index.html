@@ -954,22 +954,33 @@
     <div class="container">
       <div class="badge-pill">
         <span class="dot"></span>
-        Official Release v1.0 &bull; Windows 10 &amp; 11 (64-bit)
+        Official Release v7.0 &bull; Windows &bull; macOS &bull; Linux &bull; Android
       </div>
-      <h1>Next-Generation <span class="gradient-text">Desktop Marquee</span> &amp;<br>Digital Scrolling Bar for Windows</h1>
+      <h1>Next-Generation <span class="gradient-text">Desktop Marquee</span> &amp;<br>Digital Scrolling Bar for All Devices</h1>
       <p class="hero-desc">
         Engineered by <strong>ConsultWays Limited</strong>. Deliver ultra-smooth 60 FPS scrolling announcements, breaking news alerts, animated branding logos, and direct hardware LED integration straight to your desktop or broadcast display.
       </p>
 
       <div class="hero-cta">
-        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary btn-lg" onclick="trackDownload('Hero Free Trial Button')">
+        <a id="heroDownloadBtn" href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" class="btn btn-primary btn-lg" onclick="trackDownload('Hero Free Trial Button')">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Download 7-Day Free Trial (Setup .ZIP)
+          <span id="heroDownloadLabel">Download 7-Day Free Trial (Windows .ZIP)</span>
         </a>
         <a href="https://buy.polar.sh/polar_cl_2FkE5QSSa8tstreYiByZHgL7xM04LQMhD3BDt1Z7tJp" target="_blank" rel="noopener" class="btn btn-pro btn-lg" onclick="trackPaywall('Hero Upgrade Button')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
           Upgrade to Pro Lifetime ($49)
         </a>
+      </div>
+
+      <!-- Multi-OS Direct Distribution Selector -->
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin: 16px auto 10px; max-width:780px;">
+        <a href="downloads/DigitalScrollingBar360Pro_3D.zip" download="DigitalScrollingBar360Pro_3D.zip" onclick="trackDownload('OS Pill Windows')" style="background:rgba(255,255,255,0.06); border:1px solid rgba(0,240,255,0.28); color:#e2e8f0; padding:7px 14px; border-radius:99px; font-size:12.5px; font-weight:600; text-decoration:none;">🪟 Windows (.EXE / .ZIP)</a>
+        <a href="downloads/DigitalScrollingBar360Pro_macOS.zip" download="DigitalScrollingBar360Pro_macOS.zip" onclick="trackDownload('OS Pill macOS')" style="background:rgba(255,255,255,0.06); border:1px solid rgba(0,240,255,0.28); color:#e2e8f0; padding:7px 14px; border-radius:99px; font-size:12.5px; font-weight:600; text-decoration:none;">🍎 macOS (.ZIP Launcher)</a>
+        <a href="downloads/DigitalScrollingBar360Pro_Linux.zip" download="DigitalScrollingBar360Pro_Linux.zip" onclick="trackDownload('OS Pill Linux')" style="background:rgba(255,255,255,0.06); border:1px solid rgba(0,240,255,0.28); color:#e2e8f0; padding:7px 14px; border-radius:99px; font-size:12.5px; font-weight:600; text-decoration:none;">🐧 Linux (.ZIP Launcher)</a>
+        <a href="downloads/SmartTextTicker360Pro.apk" download="SmartTextTicker360Pro.apk" onclick="trackDownload('OS Pill Android')" style="background:rgba(255,255,255,0.06); border:1px solid rgba(16,185,129,0.45); color:#34d399; padding:7px 14px; border-radius:99px; font-size:12.5px; font-weight:600; text-decoration:none;">🤖 Android (.APK)</a>
+      </div>
+      <div style="font-size:12px; color:#94a3b8; margin-bottom:14px;">
+        Windows SmartScreen? Click <strong>More info &rarr; Run anyway</strong> &bull; macOS? Open <code>Launch_360_Pro.command</code> (Right-click &rarr; Open)
       </div>
 
       <div class="trust-row">
@@ -1719,9 +1730,27 @@
       });
     }
 
-    // Auto-track pageview on site load
+    // Auto-detect visitor OS for Hero Download Button + track pageview
     (function() {
       try {
+        const ua = navigator.userAgent || "";
+        const btn = document.getElementById("heroDownloadBtn");
+        const lbl = document.getElementById("heroDownloadLabel");
+        if (btn && lbl) {
+          if (/Android/i.test(ua)) {
+            btn.href = "downloads/SmartTextTicker360Pro.apk";
+            btn.setAttribute("download", "SmartTextTicker360Pro.apk");
+            lbl.innerText = "Download 7-Day Free Trial (Android .APK)";
+          } else if (/Macintosh|Mac OS X/i.test(ua)) {
+            btn.href = "downloads/DigitalScrollingBar360Pro_macOS.zip";
+            btn.setAttribute("download", "DigitalScrollingBar360Pro_macOS.zip");
+            lbl.innerText = "Download 7-Day Free Trial (macOS .ZIP)";
+          } else if (/Linux/i.test(ua)) {
+            btn.href = "downloads/DigitalScrollingBar360Pro_Linux.zip";
+            btn.setAttribute("download", "DigitalScrollingBar360Pro_Linux.zip");
+            lbl.innerText = "Download 7-Day Free Trial (Linux .ZIP)";
+          }
+        }
         recordTelemetryEvent("pageviews", { title: document.title });
       } catch(e){}
     })();
